@@ -1,0 +1,17 @@
+{
+	"name": "DS_SQL_Adventure2025",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_SQL_Adventure2025",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "HumanResources",
+			"table": "Employee"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

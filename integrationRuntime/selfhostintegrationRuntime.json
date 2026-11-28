@@ -1,0 +1,7 @@
+{
+	"name": "selfhostintegrationRuntime",
+	"properties": {
+		"type": "SelfHosted",
+		"description": "IR for sql to cloud"
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "adfarfatdevproject01",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "489a17b9-bd2a-47f2-8c1f-7324cad4a37f",
+		"tenantId": "0c753acc-61bb-4e0f-abf9-e5aed67c919e"
+	}
+}

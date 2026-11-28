@@ -1,0 +1,12 @@
+{
+	"name": "LS_SQLTOPARQUET_MIGRATION_PROJECT",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://adlsmigrationnewproject.dfs.core.windows.net/",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDQ1RTQ2RkJELUQ3Q0YtNDAzQS05QjRFLTVDREI3RTY1OUFCRF82YTA4YzhlMy03NTUxLTQ1ODItYjcyMS1jNmY3NmUzZTMzYjMiDQp9"
+		}
+	}
+}
