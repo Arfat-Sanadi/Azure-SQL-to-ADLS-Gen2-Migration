@@ -1,0 +1,7 @@
+{
+	"name": "shirsqlmigrationnew",
+	"properties": {
+		"type": "SelfHosted",
+		"description": "This is the new IR created"
+	}
+}
