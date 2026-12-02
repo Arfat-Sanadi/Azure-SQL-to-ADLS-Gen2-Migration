@@ -1,0 +1,335 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adfarfatdevproject01"
+		},
+		"DS_SQLSERVER_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'DS_SQLSERVER'"
+		},
+		"DS_SQL_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'DS_SQL_ADLS'"
+		},
+		"LS_ADLS_MULTIPLE_CSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_MULTIPLE_CSV'"
+		},
+		"LS_MULTIPLECSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_MULTIPLECSV'"
+		},
+		"LS_SINK_PARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SINK_PARQUET'"
+		},
+		"LS_SOURCE_CSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SOURCE_CSV'"
+		},
+		"LS_SOURCE_CSV_FILE_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SOURCE_CSV_FILE'"
+		},
+		"LS_SQLSERVER_AdventureWorks2025_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_AdventureWorks2025'"
+		},
+		"LS_SQLTOPARQUET_MIGRATION_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SQLTOPARQUET_MIGRATION'"
+		},
+		"LS_SQLTOPARQUET_MIGRATION_PROJECT_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SQLTOPARQUET_MIGRATION_PROJECT'"
+		},
+		"LS_SQL_Adventure2025_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SQL_Adventure2025'"
+		},
+		"LS_SQL_Migration_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SQL_Migration'"
+		},
+		"LS_SQL_TO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SQL_TO_ADLS'"
+		},
+		"LS_sqltoadls_parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_sqltoadls_parquet'"
+		},
+		"ds_restapi_to_parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ds_restapi_to_parquet'"
+		},
+		"DS_SQLSERVER_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost\\SQLEXPRESS"
+		},
+		"DS_SQLSERVER_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "AdventureWorks2025"
+		},
+		"DS_SQLSERVER_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adf_user"
+		},
+		"DS_SQL_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlssqlserver.dfs.core.windows.net/"
+		},
+		"LS_ADLS_MULTIPLE_CSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsinkfirst.dfs.core.windows.net/"
+		},
+		"LS_MULTIPLECSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsourceprofirst.dfs.core.windows.net/"
+		},
+		"LS_REST_API_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://retoolapi.dev/5yDVOt/data"
+		},
+		"LS_SINK_PARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsinkfirst.dfs.core.windows.net/"
+		},
+		"LS_SOURCE_CSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsourceprofirst.dfs.core.windows.net/"
+		},
+		"LS_SOURCE_CSV_FILE_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevsourceprofirst.dfs.core.windows.net/"
+		},
+		"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost\\SQLEXPRESS"
+		},
+		"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "AdventureWorks2025"
+		},
+		"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adf_user"
+		},
+		"LS_SQLTOPARQUET_MIGRATION_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsmigrationnewproject.dfs.core.windows.net/"
+		},
+		"LS_SQLTOPARQUET_MIGRATION_PROJECT_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsmigrationnewproject.dfs.core.windows.net/"
+		},
+		"LS_SQL_Adventure2025_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost\\SQLEXPRESS"
+		},
+		"LS_SQL_Adventure2025_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "AdventureWorks2025"
+		},
+		"LS_SQL_Adventure2025_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adf_user"
+		},
+		"LS_SQL_Migration_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost\\SQLEXPRESS"
+		},
+		"LS_SQL_Migration_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sqlmigration"
+		},
+		"LS_SQL_Migration_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adf_user"
+		},
+		"LS_SQL_TO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlssqlserver.dfs.core.windows.net/"
+		},
+		"LS_sqltoadls_parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlssqlserver.dfs.core.windows.net/"
+		},
+		"ds_restapi_to_parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://realapitoadls.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adfarfatdevproject01_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"DS_SQL_ADLS_accountKey": {
+						"value": "[parameters('DS_SQL_ADLS_accountKey')]"
+					},
+					"LS_ADLS_MULTIPLE_CSV_accountKey": {
+						"value": "[parameters('LS_ADLS_MULTIPLE_CSV_accountKey')]"
+					},
+					"LS_MULTIPLECSV_accountKey": {
+						"value": "[parameters('LS_MULTIPLECSV_accountKey')]"
+					},
+					"LS_SINK_PARQUET_accountKey": {
+						"value": "[parameters('LS_SINK_PARQUET_accountKey')]"
+					},
+					"LS_SOURCE_CSV_accountKey": {
+						"value": "[parameters('LS_SOURCE_CSV_accountKey')]"
+					},
+					"LS_SOURCE_CSV_FILE_accountKey": {
+						"value": "[parameters('LS_SOURCE_CSV_FILE_accountKey')]"
+					},
+					"LS_SQLTOPARQUET_MIGRATION_accountKey": {
+						"value": "[parameters('LS_SQLTOPARQUET_MIGRATION_accountKey')]"
+					},
+					"LS_SQLTOPARQUET_MIGRATION_PROJECT_accountKey": {
+						"value": "[parameters('LS_SQLTOPARQUET_MIGRATION_PROJECT_accountKey')]"
+					},
+					"LS_SQL_TO_ADLS_accountKey": {
+						"value": "[parameters('LS_SQL_TO_ADLS_accountKey')]"
+					},
+					"LS_sqltoadls_parquet_accountKey": {
+						"value": "[parameters('LS_sqltoadls_parquet_accountKey')]"
+					},
+					"ds_restapi_to_parquet_accountKey": {
+						"value": "[parameters('ds_restapi_to_parquet_accountKey')]"
+					},
+					"DS_SQLSERVER_password": {
+						"value": "[parameters('DS_SQLSERVER_password')]"
+					},
+					"DS_SQL_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('DS_SQL_ADLS_properties_typeProperties_url')]"
+					},
+					"LS_ADLS_MULTIPLE_CSV_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_MULTIPLE_CSV_properties_typeProperties_url')]"
+					},
+					"LS_MULTIPLECSV_properties_typeProperties_url": {
+						"value": "[parameters('LS_MULTIPLECSV_properties_typeProperties_url')]"
+					},
+					"LS_REST_API_properties_typeProperties_url": {
+						"value": "[parameters('LS_REST_API_properties_typeProperties_url')]"
+					},
+					"LS_SINK_PARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_SINK_PARQUET_properties_typeProperties_url')]"
+					},
+					"LS_SOURCE_CSV_properties_typeProperties_url": {
+						"value": "[parameters('LS_SOURCE_CSV_properties_typeProperties_url')]"
+					},
+					"LS_SOURCE_CSV_FILE_properties_typeProperties_url": {
+						"value": "[parameters('LS_SOURCE_CSV_FILE_properties_typeProperties_url')]"
+					},
+					"LS_SQLTOPARQUET_MIGRATION_properties_typeProperties_url": {
+						"value": "[parameters('LS_SQLTOPARQUET_MIGRATION_properties_typeProperties_url')]"
+					},
+					"LS_SQLTOPARQUET_MIGRATION_PROJECT_properties_typeProperties_url": {
+						"value": "[parameters('LS_SQLTOPARQUET_MIGRATION_PROJECT_properties_typeProperties_url')]"
+					},
+					"LS_SQL_TO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_SQL_TO_ADLS_properties_typeProperties_url')]"
+					},
+					"LS_sqltoadls_parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_sqltoadls_parquet_properties_typeProperties_url')]"
+					},
+					"ds_restapi_to_parquet_properties_typeProperties_url": {
+						"value": "[parameters('ds_restapi_to_parquet_properties_typeProperties_url')]"
+					},
+					"DS_SQLSERVER_properties_typeProperties_server": {
+						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_server')]"
+					},
+					"DS_SQLSERVER_properties_typeProperties_database": {
+						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_database')]"
+					},
+					"DS_SQLSERVER_properties_typeProperties_userName": {
+						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "adfarfatdevproject01_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_SQLSERVER_AdventureWorks2025_password": {
+						"value": "[parameters('LS_SQLSERVER_AdventureWorks2025_password')]"
+					},
+					"LS_SQL_Adventure2025_password": {
+						"value": "[parameters('LS_SQL_Adventure2025_password')]"
+					},
+					"LS_SQL_Migration_password": {
+						"value": "[parameters('LS_SQL_Migration_password')]"
+					},
+					"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_server": {
+						"value": "[parameters('LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_server')]"
+					},
+					"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_database": {
+						"value": "[parameters('LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_database')]"
+					},
+					"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_userName')]"
+					},
+					"LS_SQL_Adventure2025_properties_typeProperties_server": {
+						"value": "[parameters('LS_SQL_Adventure2025_properties_typeProperties_server')]"
+					},
+					"LS_SQL_Adventure2025_properties_typeProperties_database": {
+						"value": "[parameters('LS_SQL_Adventure2025_properties_typeProperties_database')]"
+					},
+					"LS_SQL_Adventure2025_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SQL_Adventure2025_properties_typeProperties_userName')]"
+					},
+					"LS_SQL_Migration_properties_typeProperties_server": {
+						"value": "[parameters('LS_SQL_Migration_properties_typeProperties_server')]"
+					},
+					"LS_SQL_Migration_properties_typeProperties_database": {
+						"value": "[parameters('LS_SQL_Migration_properties_typeProperties_database')]"
+					},
+					"LS_SQL_Migration_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SQL_Migration_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adfarfatdevproject01_ArmTemplate_0')]"
+			]
+		}
+	]
+}
