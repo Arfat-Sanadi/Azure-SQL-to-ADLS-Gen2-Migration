@@ -11,10 +11,10 @@
 			"trustServerCertificate": true,
 			"authenticationType": "SQL",
 			"userName": "adf_user",
-			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJmZmI1MmJmMi1jZTQ0LTQwOTItYmQwNy05YmVjMTExOWQzZDYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJmMTlmN2QwYS0yMzFlLTRiZjAtOTgwMi02NTc5MWJmMDhkZjMiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
 		},
 		"connectVia": {
-			"referenceName": "selfhostintegrationRuntime",
+			"referenceName": "shirsqlmigrationnew",
 			"type": "IntegrationRuntimeReference"
 		}
 	}
