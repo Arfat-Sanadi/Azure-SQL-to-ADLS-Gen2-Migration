@@ -1038,6 +1038,7 @@
 								"value": "@activity('LKUP_SQLTABLE_WATRMRK_DW').output.value",
 								"type": "Expression"
 							},
+							"isSequential": false,
 							"activities": [
 								{
 									"name": "Execute Pipeline1",
