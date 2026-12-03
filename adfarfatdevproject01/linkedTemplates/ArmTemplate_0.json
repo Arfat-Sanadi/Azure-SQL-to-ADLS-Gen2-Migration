@@ -51,10 +51,6 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'ds_restapi_to_parquet'"
 		},
-		"DS_SQLSERVER_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'DS_SQLSERVER'"
-		},
 		"DS_SQL_ADLS_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adlssqlserver.dfs.core.windows.net/"
@@ -102,18 +98,6 @@
 		"ds_restapi_to_parquet_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://realapitoadls.dfs.core.windows.net/"
-		},
-		"DS_SQLSERVER_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "localhost\\SQLEXPRESS"
-		},
-		"DS_SQLSERVER_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "AdventureWorks2025"
-		},
-		"DS_SQLSERVER_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "adf_user"
 		}
 	},
 	"variables": {
@@ -335,6 +319,17 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/shirsqlmigrationnew')]",
+			"type": "Microsoft.DataFactory/factories/integrationRuntimes",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"type": "SelfHosted",
+				"description": "This is the new IR created",
+				"typeProperties": {}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/DS_REST_API')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -496,34 +491,6 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/ds_restapi_to_parquet')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/DS_SQLSERVER')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "SqlServer",
-				"typeProperties": {
-					"server": "[parameters('DS_SQLSERVER_properties_typeProperties_server')]",
-					"database": "[parameters('DS_SQLSERVER_properties_typeProperties_database')]",
-					"encrypt": "optional",
-					"trustServerCertificate": false,
-					"authenticationType": "SQL",
-					"userName": "[parameters('DS_SQLSERVER_properties_typeProperties_userName')]",
-					"password": {
-						"type": "SecureString",
-						"value": "[parameters('DS_SQLSERVER_password')]"
-					}
-				},
-				"connectVia": {
-					"referenceName": "selfhostintegrationRuntime",
-					"type": "IntegrationRuntimeReference"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/selfhostintegrationRuntime')]"
 			]
 		}
 	]

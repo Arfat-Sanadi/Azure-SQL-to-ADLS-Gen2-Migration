@@ -223,9 +223,6 @@
 					"ds_restapi_to_parquet_accountKey": {
 						"value": "[parameters('ds_restapi_to_parquet_accountKey')]"
 					},
-					"DS_SQLSERVER_password": {
-						"value": "[parameters('DS_SQLSERVER_password')]"
-					},
 					"DS_SQL_ADLS_properties_typeProperties_url": {
 						"value": "[parameters('DS_SQL_ADLS_properties_typeProperties_url')]"
 					},
@@ -261,15 +258,6 @@
 					},
 					"ds_restapi_to_parquet_properties_typeProperties_url": {
 						"value": "[parameters('ds_restapi_to_parquet_properties_typeProperties_url')]"
-					},
-					"DS_SQLSERVER_properties_typeProperties_server": {
-						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_server')]"
-					},
-					"DS_SQLSERVER_properties_typeProperties_database": {
-						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_database')]"
-					},
-					"DS_SQLSERVER_properties_typeProperties_userName": {
-						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_userName')]"
 					}
 				}
 			},
@@ -289,6 +277,9 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"DS_SQLSERVER_password": {
+						"value": "[parameters('DS_SQLSERVER_password')]"
+					},
 					"LS_SQLSERVER_AdventureWorks2025_password": {
 						"value": "[parameters('LS_SQLSERVER_AdventureWorks2025_password')]"
 					},
@@ -297,6 +288,15 @@
 					},
 					"LS_SQL_Migration_password": {
 						"value": "[parameters('LS_SQL_Migration_password')]"
+					},
+					"DS_SQLSERVER_properties_typeProperties_server": {
+						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_server')]"
+					},
+					"DS_SQLSERVER_properties_typeProperties_database": {
+						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_database')]"
+					},
+					"DS_SQLSERVER_properties_typeProperties_userName": {
+						"value": "[parameters('DS_SQLSERVER_properties_typeProperties_userName')]"
 					},
 					"LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_server": {
 						"value": "[parameters('LS_SQLSERVER_AdventureWorks2025_properties_typeProperties_server')]"
